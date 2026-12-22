@@ -1,0 +1,16 @@
+release-*/
+*.zip
+*.tar.gz
+*.log
+deploy-status.txt
+manifest.sha256
+*-school.cmd
+update.sh
+desktop.jpg
+mobile.jpg
+school-check.jpg
+390-*.jpg
+1440-*.jpg
+check.cjs
+.env*
+node_modules/
