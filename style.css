@@ -135,3 +135,5 @@ nav .nav-cta{background:#ccfa50;color:#112217;white-space:nowrap;flex-shrink:0}n
 .contact-form input[type=email]{width:100%;padding:12px 14px;border:1px solid #d4d8d5;border-radius:10px;font:inherit;color:inherit;background:white}
 
 .card-icon{color:#196b43;margin:0 0 10px}.card-icon svg{width:40px;height:40px;display:block}.card-icon+h3{margin-top:0}
+
+.card-icon{margin:0}.card-icon svg{width:52px;height:52px}.card-icon+h3{margin-top:32px}
