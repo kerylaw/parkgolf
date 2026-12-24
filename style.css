@@ -70,3 +70,10 @@ header.sub{height:clamp(470px,63svh,570px)}
 @media(min-width:851px) and (max-width:1200px){nav .links{gap:12px;font-size:13px}nav .nav-cta{padding:0 12px;font-size:13px}}
 
 .photo-business .scene{object-position:70% 20%}.grid .tile{min-height:180px}
+
+.table-scroll{grid-column:2 / -1;overflow-x:auto;margin:10px 0 18px}
+.budget-table{width:100%;border-collapse:collapse;font-size:16px;letter-spacing:-.025em;text-align:left}
+.budget-table th,.budget-table td{padding:12px 16px;border-bottom:1px solid #dce4df}
+.budget-table th{background:#eff6ee;color:#185638;font-weight:700}
+.budget-table td{background:#fafcf9}
+@media(max-width:850px){.table-scroll{grid-column:1 / -1}.budget-table th,.budget-table td{padding:10px;font-size:14px}}
