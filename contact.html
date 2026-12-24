@@ -73,13 +73,13 @@
 <textarea id="message" name="message" rows="4" placeholder="예상 인원, 희망 일정, 장소 등 편하게 적어 주세요."></textarea>
 </div>
 <label class="consent"><input type="checkbox" name="privacy_consent" required> <span>문의 응대를 위한 개인정보(소속·성함·연락처) 수집·이용에 동의합니다.</span></label>
-<p role="status" id="form-status">문의 전송 서비스 연결 준비 중입니다.</p><button class="submit" type="submit" disabled>문의 보내기 →</button>
+<p role="status" id="form-status">메일 전송 설정을 확인하고 있습니다.</p><button class="submit" type="submit" disabled>문의 보내기 →</button>
 </form>
 <aside class="contact-info" aria-labelledby="contact-info-title">
 <h2 id="contact-info-title">연락처 안내</h2>
 <dl>
 <div><dt>전화</dt><dd>등록 예정</dd></div>
-<div><dt>이메일</dt><dd>등록 예정</dd></div>
+<div><dt>이메일</dt><dd><a href="mailto:kerylaw73@gmail.com">kerylaw73@gmail.com</a></dd></div>
 <div><dt>주소</dt><dd>등록 예정</dd></div>
 <div><dt>운영시간</dt><dd>등록 예정</dd></div>
 </dl>
@@ -108,7 +108,7 @@
 <div class="wrap footer-contact">
 <p><strong>에디슨 시그니처 파크골프 교육연구원</strong></p>
 <p>주소: 등록 예정</p>
-<p>전화: 등록 예정 &nbsp;|&nbsp; 이메일: 등록 예정</p>
+<p>전화: 등록 예정 &nbsp;|&nbsp; 이메일: kerylaw73@gmail.com</p>
 <p>운영시간: 등록 예정</p>
 <p>사업자등록번호: 등록 예정</p>
 </div>
@@ -116,5 +116,14 @@
 <script>
 (function(){var m=document.getElementById('menu'),l=document.getElementById('links');if(!m||!l)return;m.addEventListener('click',function(){var o=l.classList.toggle('open');m.setAttribute('aria-expanded',o?'true':'false');m.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');m.textContent=o?'✕':'☰';});})();
 </script>
-<script>document.getElementById("contact-form").addEventListener("submit",e=>e.preventDefault());</script></body>
+<script>
+const form=document.getElementById('contact-form'), statusText=document.getElementById('form-status'), send=form.querySelector('button[type=submit]');
+fetch('/api/contact/status').then(r=>r.json()).then(d=>{if(d.message==='ready'){send.disabled=false;statusText.textContent='문의 내용을 입력해 주세요.'}else statusText.textContent='메일 발송 설정이 필요합니다.'}).catch(()=>statusText.textContent='메일 발송 서비스를 사용할 수 없습니다.');
+form.addEventListener('submit',async e=>{
+ e.preventDefault(); if(send.disabled||!form.reportValidity())return;
+ const data=Object.fromEntries(new FormData(form));data.privacy_consent=form.elements.privacy_consent.checked;
+ send.disabled=true;statusText.textContent='전송 중입니다.';
+ try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();statusText.textContent=d.message;if(r.ok)form.reset()}catch{statusText.textContent='전송하지 못했습니다. 다시 시도해 주세요.'}finally{send.disabled=false}
+});
+</script></body>
 </html>

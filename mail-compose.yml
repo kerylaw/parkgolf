@@ -1,0 +1,18 @@
+services:
+  edison-mail:
+    build:
+      context: .
+      dockerfile: Dockerfile.mail
+    container_name: edison-mail
+    restart: unless-stopped
+    env_file:
+      - /home/kerylaw/.config/edison-mail.env
+    volumes:
+      - ${EDISON_SITE:?Set EDISON_SITE to the website directory}:/site:ro
+    networks:
+      - edison
+    ports:
+      - "127.0.0.1:8089:8080"
+networks:
+  edison:
+    name: edison-mail-network
