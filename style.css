@@ -126,3 +126,8 @@ nav .nav-cta{background:#ccfa50;color:#112217;white-space:nowrap;flex-shrink:0}n
 }
 
 @media(max-width:850px){header.sub{height:clamp(470px,63svh,570px);min-height:0}}
+
+@media(max-width:850px){
+  header.sub h1{white-space:nowrap;letter-spacing:-.055em;line-height:1.2}
+  h2,h3,.summary{word-break:keep-all;overflow-wrap:break-word}
+}

@@ -125,5 +125,5 @@ form.addEventListener('submit',async e=>{
  send.disabled=true;statusText.textContent='전송 중입니다.';
  try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();statusText.textContent=d.message;if(r.ok)form.reset()}catch{statusText.textContent='전송하지 못했습니다. 다시 시도해 주세요.'}finally{send.disabled=false}
 });
-</script></body>
+</script><script src="title-fit.js" defer></script></body>
 </html>
