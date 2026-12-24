@@ -1,4 +1,5 @@
 import json
+from contextlib import contextmanager
 import os
 import re
 import smtplib
@@ -14,6 +15,28 @@ RECIPIENT = "kerylaw73@gmail.com"
 ROOT = Path(os.environ.get("SITE_ROOT", "/site")).resolve()
 attempts = defaultdict(list)
 lock = Lock()
+
+
+@contextmanager
+def gmail_session(user, password):
+    smtp = None
+    try:
+        try:
+            smtp = smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=15,
+                                    context=ssl.create_default_context())
+            smtp.login(user, password)
+        except (smtplib.SMTPServerDisconnected, OSError):
+            if smtp:
+                smtp.close()
+            smtp = smtplib.SMTP("smtp.gmail.com", 587, timeout=15)
+            smtp.ehlo()
+            smtp.starttls(context=ssl.create_default_context())
+            smtp.ehlo()
+            smtp.login(user, password)
+        yield smtp
+    finally:
+        if smtp:
+            smtp.close()
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -75,12 +98,12 @@ class Handler(SimpleHTTPRequestHandler):
             ("소속", "성함", "연락처", "이메일", "관심 분야", "문의 내용"), values))
             + "\n개인정보 수집·이용 동의 완료")
         try:
-            with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20,
-                                  context=ssl.create_default_context()) as smtp:
-                smtp.login(user, password)
+            with gmail_session(user, password) as smtp:
                 smtp.send_message(msg)
+        except smtplib.SMTPAuthenticationError:
+            return self.reply(503, "Gmail 앱 비밀번호 인증에 실패했습니다. 관리자에게 문의해 주세요.")
         except (OSError, smtplib.SMTPException):
-            return self.reply(502, "메일 발송에 실패했습니다. 잠시 후 다시 시도해 주세요.")
+            return self.reply(502, "메일 서버 연결 또는 발송에 실패했습니다. 관리자에게 문의해 주세요.")
         self.reply(200, "문의가 전송되었습니다.")
 
     def log_message(self, format, *args):
