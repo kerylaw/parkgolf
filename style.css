@@ -26,3 +26,36 @@ header.sub{height:clamp(470px,63svh,570px)}
 .sub nav{height:72px}.sub .scene,.sub:before{top:72px;height:calc(100% - 72px)}
 .sub .wrap{bottom:26px}.photo-about{--focus:78%}.photo-academy{--focus:77%}.photo-coach{--focus:76%}.photo-events{--focus:79%}.photo-local{--focus:84%}.photo-partner{--focus:78%}.photo-school{--focus:82%}.photo-taek{--focus:77%}.photo-video{--focus:83%}.photo-program{--focus:80%}
 }
+
+/* Contact form */
+
+.contact-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:start}
+.contact-form{display:grid;gap:16px}
+.contact-form label{display:block;font-weight:600;margin-bottom:6px}
+.contact-form input[type=text],.contact-form input[type=tel],.contact-form select,.contact-form textarea{width:100%;padding:12px 14px;border:1px solid #d4d8d5;border-radius:10px;font:inherit;letter-spacing:inherit;color:inherit;background:#fff}
+.contact-form textarea{resize:vertical}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:2px solid #29754c;outline-offset:1px;border-color:#29754c}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact-form .consent{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:#526158;font-weight:500;margin-bottom:0}
+.contact-form .consent input{margin-top:4px}
+.contact-form .submit{padding:14px 20px;border:none;border-radius:999px;background:#14331d;color:#fff;font-size:16px;font-weight:600;cursor:pointer;justify-self:start}
+.contact-form .submit:hover{background:#196b43}
+.contact-info{background:#eff6ee;border-radius:22px;padding:32px}
+.contact-info h2{margin:0 0 18px;font-size:24px;letter-spacing:-.04em}
+.contact-info dl{margin:0;display:grid;gap:14px}
+.contact-info dt{font-weight:700;font-size:14px;color:#29754c}
+.contact-info dd{margin:4px 0 0;line-height:1.6}
+.contact-info a{color:#196b43;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:850px){
+  .contact-layout{grid-template-columns:1fr;gap:28px}
+  .field-row{grid-template-columns:1fr}
+}
+
+/* ---------- 반응형 보정: 850px 이하에서는 카드 1열 (원본 CSS 의 1150px 규칙 뒤에 선언) ---------- */
+@media(max-width:850px){
+  .grid{grid-template-columns:1fr}
+}
+
+.contact-form .submit:disabled{opacity:.55;cursor:not-allowed}
+
+@media(max-width:850px){nav .nav-cta{margin-left:auto;height:36px;font-size:13px;padding:0 12px}nav .nav-cta+#menu{margin-left:10px}}
