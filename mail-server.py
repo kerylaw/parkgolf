@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import smtplib
 import ssl
 import time
@@ -49,10 +50,12 @@ class Handler(SimpleHTTPRequestHandler):
                 raise ValueError()
             fields = json.loads(self.rfile.read(size))
             values = [str(fields.get(k, "")).strip() for k in
-                      ("organization", "name", "phone", "program", "message")]
-            if not all(values[:4]) or fields.get("privacy_consent") is not True:
+                      ("organization", "name", "phone", "email", "program", "message")]
+            if not all(values[:5]) or fields.get("privacy_consent") is not True:
                 raise ValueError()
-            if any(len(v) > 3000 for v in values) or any("\n" in v or "\r" in v for v in values[:4]):
+            if not re.fullmatch(r"[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,63}", values[3]) or len(values[3]) > 254:
+                raise ValueError()
+            if any(len(v) > 3000 for v in values) or any("\n" in v or "\r" in v for v in values[:5]):
                 raise ValueError()
         except (ValueError, TypeError, AttributeError):
             return self.reply(400, "필수 입력 항목을 확인해 주세요.")
@@ -66,9 +69,10 @@ class Handler(SimpleHTTPRequestHandler):
         msg = EmailMessage()
         msg["From"] = user
         msg["To"] = RECIPIENT
+        msg["Reply-To"] = values[3]
         msg["Subject"] = "[에디슨 시그니처] 수업·협력 문의"
         msg.set_content("\n".join(f"{k} : {v}" for k, v in zip(
-            ("소속", "성함", "연락처", "관심 분야", "문의 내용"), values))
+            ("소속", "성함", "연락처", "이메일", "관심 분야", "문의 내용"), values))
             + "\n개인정보 수집·이용 동의 완료")
         try:
             with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20,

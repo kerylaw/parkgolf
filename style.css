@@ -131,3 +131,5 @@ nav .nav-cta{background:#ccfa50;color:#112217;white-space:nowrap;flex-shrink:0}n
   header.sub h1{white-space:nowrap;letter-spacing:-.055em;line-height:1.2}
   h2,h3,.summary{word-break:keep-all;overflow-wrap:break-word}
 }
+
+.contact-form input[type=email]{width:100%;padding:12px 14px;border:1px solid #d4d8d5;border-radius:10px;font:inherit;color:inherit;background:white}

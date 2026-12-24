@@ -44,17 +44,21 @@
 <form class="contact-form" id="contact-form">
 <div>
 <label for="org">소속 (학교·기관명 / 개인 수강생은 ‘개인’)</label>
-<input id="org" name="organization" type="text" required placeholder="예: 창원 OO초등학교 / 개인">
+<input id="org" name="organization" type="text" autocomplete="organization" required placeholder="예: 창원 OO초등학교 / 개인">
 </div>
 <div class="field-row">
 <div>
 <label for="name">성함 (담당자)</label>
-<input id="name" name="name" type="text" required placeholder="홍길동">
+<input id="name" name="name" type="text" autocomplete="name" required placeholder="홍길동">
 </div>
 <div>
 <label for="phone">연락처</label>
-<input id="phone" name="phone" type="tel" required placeholder="010-0000-0000">
+<input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="010-0000-0000">
 </div>
+</div>
+<div>
+<label for="email">이메일</label>
+<input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="예: name@example.com">
 </div>
 <div>
 <label for="program">관심 분야</label>
@@ -72,7 +76,7 @@
 <label for="message">문의 내용</label>
 <textarea id="message" name="message" rows="4" placeholder="예상 인원, 희망 일정, 장소 등 편하게 적어 주세요."></textarea>
 </div>
-<label class="consent"><input type="checkbox" name="privacy_consent" required> <span>문의 응대를 위한 개인정보(소속·성함·연락처) 수집·이용에 동의합니다.</span></label>
+<label class="consent"><input type="checkbox" name="privacy_consent" required> <span>문의 응대를 위한 개인정보(소속·성함·연락처·이메일) 수집·이용에 동의합니다.</span></label>
 <p role="status" id="form-status">메일 전송 설정을 확인하고 있습니다.</p><button class="submit" type="submit" disabled>문의 보내기 →</button>
 </form>
 <aside class="contact-info" aria-labelledby="contact-info-title">
