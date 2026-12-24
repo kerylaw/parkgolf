@@ -77,3 +77,5 @@ header.sub{height:clamp(470px,63svh,570px)}
 .budget-table th{background:#eff6ee;color:#185638;font-weight:700}
 .budget-table td{background:#fafcf9}
 @media(max-width:850px){.table-scroll{grid-column:1 / -1}.budget-table th,.budget-table td{padding:10px;font-size:14px}}
+
+nav .nav-cta{background:#ccfa50;color:#112217;white-space:nowrap;flex-shrink:0}nav .nav-cta:hover{background:white;color:#112217}
