@@ -68,3 +68,5 @@ header.sub{height:clamp(470px,63svh,570px)}
 .plan-items a:hover,.plan-items a:focus-visible{background:#ffffff20;color:#ccfa50}
 @media(max-width:850px){.plan-items{position:static;margin-top:12px;box-shadow:none;background:#1c5039}.plan-menu{white-space:normal}}
 @media(min-width:851px) and (max-width:1200px){nav .links{gap:12px;font-size:13px}nav .nav-cta{padding:0 12px;font-size:13px}}
+
+.photo-business .scene{object-position:70% 20%}.grid .tile{min-height:180px}
