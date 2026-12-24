@@ -124,3 +124,5 @@ nav .nav-cta{background:#ccfa50;color:#112217;white-space:nowrap;flex-shrink:0}n
    position:absolute;inset:auto 0 26px;width:88%;margin:auto;padding:0;
  }
 }
+
+@media(max-width:850px){header.sub{height:clamp(470px,63svh,570px);min-height:0}}
