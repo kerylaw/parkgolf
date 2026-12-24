@@ -107,3 +107,20 @@ nav .nav-cta{background:#ccfa50;color:#112217;white-space:nowrap;flex-shrink:0}n
  }
  header:is(.photo-business,.photo-strategy,.photo-operations,.photo-roadmap,.photo-planning) .summary{max-width:none}
 }
+
+@media(max-width:850px){
+ header:is(.photo-business,.photo-strategy,.photo-operations,.photo-roadmap,.photo-planning){
+   height:clamp(420px,62svh,540px);padding-top:0;
+ }
+ header:is(.photo-business,.photo-strategy,.photo-operations,.photo-roadmap,.photo-planning) .scene{
+   position:absolute;inset:72px 0 0;width:100%;height:calc(100% - 72px);
+   object-fit:cover;object-position:82% 12%;z-index:-2;
+ }
+ header:is(.photo-business,.photo-strategy,.photo-operations,.photo-roadmap,.photo-planning):before{
+   display:block;top:72px;height:calc(100% - 72px);
+   background:linear-gradient(180deg,transparent 20%,#001a1899 55%,#001a18f2 100%);
+ }
+ header:is(.photo-business,.photo-strategy,.photo-operations,.photo-roadmap,.photo-planning) .wrap{
+   position:absolute;inset:auto 0 26px;width:88%;margin:auto;padding:0;
+ }
+}
